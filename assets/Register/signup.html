@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <!-------------------------------------- bootstraplink ------------------------------->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+    <!-------------------------------------- bootstraplink ------------------------------->
+
+    <!-- favicon link -->
+    <link rel="shortcut icon"
+        href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXyn-IywydjvyZz37beqzC5MGigv9Z6_RPYUjxxyelFvAtkPX8-0ThTdZTpBNQQOwjmtU&usqp=CAU"
+        type="image/x-icon">
+    <!-- favicon link -->
+
+    <!----------------------------------------- font awesome ----------------------------------------->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!----------------------------------------- font awesome ----------------------------------------->
+    <!-- sweet alert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="sweetalert2.all.min.js"></script>
+    <!-- sweet alert -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            padding: 30px;
+            background-color: rgb(255, 255, 255);
+        }
+
+        /* REGISTER  */
+        .container {
+            position: relative;
+            max-width: 1900px;
+            width: 100%;
+            background: white;
+            padding-top: 150px;
+            perspective: 2700px;
+            height: 700px;
+            border: 3px solid #000000;
+            border-radius: 0px;
+            background-color: black;
+        }
+
+        .container .cover {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            height: 100%;
+            width: 50%;
+            z-index: 98;
+            transition: all 1s ease;
+            transform-origin: left;
+            transform-style: preserve-3d;
+        }
+
+        .container #flip:checked~.cover {
+            transform: rotateY(-180deg);
+        }
+
+        .container .cover .front,
+        .container .cover .back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+        }
+
+        .cover .back {
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+        }
+
+        .cover .front {
+            /* transform: rotateY(180deg); */
+            backface-visibility: hidden;
+        }
+
+        .container .cover::before,
+        .container .cover::after {
+            content: '';
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            /* background: #f2d4d6; */
+            opacity: 0.5;
+            z-index: 12;
+        }
+
+        .container .cover::after {
+            opacity: 0.3;
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+        }
+
+        .container .cover img {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            z-index: 10;
+            /* filter: brightness(0.4); */
+        }
+
+        .container .cover .text {
+            position: absolute;
+            z-index: 130;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* justify-content: center; */
+            margin-top: 50px;
+        }
+
+        .cover .text .text-1,
+        .cover .text .text-2 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #F8DC3D !important;
+            text-align: center;
+            z-index: 100px !important;
+        }
+
+        .cover .text .text-2 {
+            font-size: 15px;
+            font-weight: 500;
+            z-index: 200px !important;
+        }
+
+        .back_text {
+            font-size: 26px;
+            font-weight: 600;
+            color: #F8DC3D !important;
+            text-align: center;
+            z-index: 100px !important;
+        }
+
+        .container .forms {
+            height: 100%;
+            width: 100%;
+            background: black;
+        }
+
+        .container .form-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .form-content .login-form,
+        .form-content .signup-form {
+            width: calc(100% / 2 - 25px);
+        }
+
+        .forms .form-content .title {
+            position: relative;
+            font-size: 24px;
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .forms .form-content .title:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 3px;
+            width: 25px;
+        }
+
+        .forms .signup-form .title:before {
+            width: 20px;
+        }
+
+        .forms .form-content .input-boxes {
+            margin-top: 30px;
+        }
+
+        .forms .form-content .input-box {
+            display: flex;
+            align-items: center;
+            height: 50px;
+            width: 100%;
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .form-content .input-box input {
+            height: 100%;
+            width: 100%;
+            outline: none;
+            border: none;
+            padding: 0 30px;
+            font-size: 16px;
+            font-weight: 500;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .form-content .input-box input:focus,
+        .form-content .input-box input:valid {
+            border-color: #F8DC3D;
+        }
+
+        .form-content .input-box i {
+            position: absolute;
+            color: #F8DC3D;
+            font-size: 17px;
+        }
+
+        .forms .form-content .text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #F8DC3D;
+        }
+
+        .forms .form-content .text a {
+            text-decoration: none;
+        }
+
+        .forms .form-content .text a:hover {
+            text-decoration: underline;
+        }
+
+        .forms .form-content .button {
+            color: #fff;
+            margin-top: 40px;
+        }
+
+        .forms .form-content .button input {
+            color: black !important;
+            background: #F8DC3D;
+            border-radius: 6px;
+            border: 1px solid #F8DC3D;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .forms .form-content .button input:hover {
+            background: #000000;
+            color: #F8DC3D !important;
+        }
+
+        .forms .form-content label {
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+        }
+
+        .forms .form-content label:hover {
+            text-decoration: underline;
+        }
+
+        .forms .form-content .login-text,
+        .forms .form-content .sign-up-text {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .container #flip {
+            display: none;
+        }
+
+        /* REGISTER */
+
+        /* MEDIA QUERIES */
+        @media (max-width: 730px) {
+            .container .cover {
+                display: none;
+            }
+
+            .form-content .login-form,
+            .form-content .signup-form {
+                width: 100%;
+            }
+
+            .form-content .signup-form {
+                display: none;
+            }
+
+            .container #flip:checked~.forms .signup-form {
+                display: block;
+            }
+
+            .container #flip:checked~.forms .login-form {
+                display: none;
+            }
+        }
+
+        #error {
+            display: none;
+            color: rgb(255, 0, 0);
+        }
+
+        @media (max-width: 730px) {
+            input {
+                font-size: x-small !important;
+            }
+        }
+
+        /* MEDIA QUERIES */
+    </style>
+</head>
+
+<body>
+
+    <!-- REGISTER -->
+    <div class="container">
+        <input type="checkbox" id="flip">
+        <div class="cover">
+            <div class="front">
+                <img src="https://i.pinimg.com/originals/7a/fb/04/7afb0491c91b2f9e9aac56667c3be677.jpg" alt="">
+                <div class="text">
+                    <span class="text-1"><br></span>
+                </div>
+            </div>
+            <div class="back">
+                <img class="backImg" src="https://miro.medium.com/v2/resize:fit:1200/1*LyZcwuLWv2FArOumCxobpA.png"
+                    alt="">
+                <div class="text">
+                    <span class="text-1"><br></span>
+                </div>
+            </div>
+        </div>
+        <div class="forms">
+            <div class="form-content">
+                <div class="login-form mb-5">
+                    <div class="title" style="color: #F8DC3D;">Login</div>
+                    <form action="#">
+                        <div class="input-boxes">
+                            <div class="input-box">
+                                <i class="fas fa-envelope" style="padding-left: 5px;"></i>
+                                <input type="email" id="email" class="input" placeholder="Enter your email"
+                                    style="background-color: black;border: 1px solid #F8DC3D; color: #F8DC3D;">
+                            </div>
+                            <div class="input-box">
+                                <i class="fas fa-lock" style="padding-left: 5px;"></i>
+                                <input type="password" id="password" class="input" placeholder="Enter your password"
+                                    style="background-color: black;border: 1px solid #F8DC3D; color: #F8DC3D;">
+                            </div>
+                            <div class="text"><a href="#" style="color: #F8DC3D;">Forgot password?</a></div>
+                            <div class="button input-box">
+                                <input type="button" value="Log in" id="button" onclick="login()" style="color: brown;">
+                            </div>
+                            <div class="text sign-up-text">Don't have an account? <label for="flip">Signup now</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="signup-form">
+                    <div class="title" style="color:#F8DC3D">Signup</div>
+                    <form action="#">
+                        <div class="input-boxes">
+                            <div class="input-box">
+                                <i class="fas fa-user" style="padding-left: 5px;"></i>
+                                <input type="text" id="sname" class="input" placeholder="Enter your name"
+                                    onfocus="removetext()"
+                                    style="background-color: black;border: 1px solid #F8DC3D; color: #F8DC3D;" />
+                            </div>
+                            <div class="input-box">
+                                <i class="fas fa-envelope" style="padding-left: 5px;"></i>
+                                <input type="email" id="semail" class="input" placeholder="Enter your email"
+                                    onfocus="removetext()"
+                                    style="background-color: black;border: 1px solid #F8DC3D; color: #F8DC3D;" />
+
+                            </div>
+                            <div class="input-box">
+                                <i class="fas fa-lock" style="padding-left: 5px;"></i>
+                                <input type="password" id="spassword" class="input" placeholder="Enter your password"
+                                    onfocus="removetext()"
+                                    style="background-color: black;border: 1px solid #F8DC3D; color: #F8DC3D;" />
+
+                                <br> <br>
+
+                                <span id="error" class="">error msg</span>
+                            </div>
+                            <div class="button input-box">
+                                <input type="button" class="" value="Create Account" id="button" onclick="signin()"
+                                    style="color: brown" />
+
+                            </div>
+                            <div class="text sign-up-text">Already have an account? <label for="flip">Login now</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- REGISTER -->
+
+    <!-- EXTERNAL JS -->
+    <script src="./js/animatedsignup.js"></script>
+    <!-- EXTERNAL JS -->
+
+    <!-- LOGIN/SIGNUP JS -->
+    <script>
+        function signin() {
+            var name = document.getElementById("sname").value;
+            var email = document.getElementById("semail").value;
+            var password = document.getElementById("spassword").value;
+            var nameRegex = /^[A-Za-z\s]{3,50}$/;
+            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
+
+            if (name == "" || email == "" || password == "") {
+                Swal.fire({
+                    position: 'center',
+                    icon: 'warning',
+                    title: 'Please fill all fields',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            } else if (!nameRegex.test(name)) {
+                Swal.fire({
+                    position: 'center',
+                    icon: 'error',
+                    title: 'Invalid name. Name should be 3-50 characters long and only contain letters.',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            } else if (!emailRegex.test(email)) {
+                Swal.fire({
+                    position: 'center',
+                    icon: 'error',
+                    title: 'Invalid email address.',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            } else if (!passwordRegex.test(password)) {
+                Swal.fire({
+                    position: 'center',
+                    icon: 'error',
+                    title: '"Password must be at least 8 characters long and include at least one letter, one number, and one special character.',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            } else {
+                localStorage.setItem("name", name);
+                localStorage.setItem("email", email);
+                localStorage.setItem("password", password);
+                Swal.fire({
+                    position: 'center',
+                    icon: 'success',
+                    title: 'Account has been created',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }
+        }
+
+        function removetext() {
+            var span = document.getElementById("error");
+            span.style.display = "none";
+        }
+
+        function login() {
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+            var user_email = localStorage.getItem("email");
+            var user_password = localStorage.getItem("password");
+
+            if (user_email == email && user_password == password) {
+                alert("Welcome");
+                sessionStorage.setItem("user", "true");
+                location.href = "../../index.html";
+            } else if (email === "" || password === "") {
+                Swal.fire({
+                    position: 'center',
+                    icon: 'warning',
+                    title: 'Please fill all fields',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+
+            } else {
+                Swal.fire({
+                    position: 'center',
+                    icon: 'error',
+                    title: 'Incorrect email or password.',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }
+        }
+    </script>
+    <!-- LOGIN/SIGNUP JS -->
+
+    <!-------------------------------------- bootstraplink ------------------------------->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <!-------------------------------------- bootstraplink ------------------------------->
+</body>
+</html>
